@@ -11,23 +11,22 @@ fn main() -> std::io::Result<()> {
         .filter_map(|f| f.parse::<i32>().ok())
         .collect();
     let result = get_first_repeat(&changes);
+    assert_eq!(result, 71892);
     println!("{}", result);
     Ok(())
 }
 
 fn get_first_repeat(changes: &[i32]) -> i32 {
     let mut frequencies: HashSet<i32> = HashSet::new();
-    frequencies.insert(0);
     let mut frequency = 0;
-    let result: i32 = 'outer: loop {
+    loop {
         for change in changes {
-            frequency += change;
             if !frequencies.insert(frequency) {
-                break 'outer frequency;
+                return frequency;
             }
+            frequency += change;
         }
-    };
-    result
+    }
 }
 
 #[cfg(test)]
