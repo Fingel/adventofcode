@@ -9,8 +9,3 @@ fn main() -> std::io::Result<()> {
     println!("{}", frequency);
     Ok(())
 }
-
-#[cfg(test)]
-mod test {
-    use super::*;
-}
