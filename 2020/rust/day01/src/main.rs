@@ -1,3 +1,4 @@
+use itertools::Itertools;
 use std::fs::File;
 use std::io::prelude::*;
 
@@ -16,11 +17,9 @@ fn main() -> std::io::Result<()> {
 }
 
 fn multiply_entries(input: Vec<i32>) -> i32 {
-    for (outer, i) in input.iter().enumerate() {
-        for j in input[outer..].iter() {
-            if i + j == 2020 {
-                return i * j;
-            }
+    for (i, j) in input.iter().cartesian_product(input.iter()) {
+        if i + j == 2020 {
+            return i * j;
         }
     }
     0
