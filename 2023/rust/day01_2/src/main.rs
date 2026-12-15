@@ -29,15 +29,14 @@ fn count_calibration(input: &[&str]) -> i32 {
                 .chars()
                 .filter(|c| c.is_numeric())
                 .collect();
-            if numbers.is_empty() {
-                0
-            } else {
-                [*numbers.first().unwrap(), *numbers.last().unwrap()]
-                    .iter()
-                    .collect::<String>()
-                    .parse::<i32>()
-                    .unwrap()
-            }
+            [
+                *numbers.first().unwrap_or(&'0'),
+                *numbers.last().unwrap_or(&'0'),
+            ]
+            .iter()
+            .collect::<String>()
+            .parse::<i32>()
+            .unwrap_or(0)
         })
         .sum()
 }
