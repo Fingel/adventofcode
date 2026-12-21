@@ -12,7 +12,7 @@ fn checksum(input: &[&str]) -> i32 {
         .map(|l| {
             let nums: Vec<i32> = l
                 .split_whitespace()
-                .map(|c| c.parse::<i32>().unwrap())
+                .filter_map(|c| c.parse::<i32>().ok())
                 .collect();
             let max = nums.iter().max().unwrap();
             let min = nums.iter().min().unwrap();
